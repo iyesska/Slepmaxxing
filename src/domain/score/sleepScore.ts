@@ -78,7 +78,7 @@ export function computeSleepScore(sessions: SleepSession[], goalMinutes: number)
   explanation.push(`Duración promedio (7 días): ${Math.round(avgDuration)} min (meta ${goalMinutes} min).`);
   explanation.push(`Eficiencia promedio: ${Math.round(avgEfficiency)}%.`);
   explanation.push(regularity.detail);
-  explanation.push(`Continuidad: promedio de interrupciones/tiempo despierto en 7 días.`);
+  explanation.push('Continuidad: promedio de interrupciones/tiempo despierto en 7 días.');
   explanation.push(`Deuda reciente (7 días): ${Math.round(debt.deficitMinutes)} min acumulados.`);
 
   const components: Array<[keyof typeof SCORE_WEIGHTS, number | null]> = [
