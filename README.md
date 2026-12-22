@@ -10,15 +10,16 @@ Slepmaxxing es una app móvil (Expo / React Native + TypeScript) para registrar,
 - Registro manual de sesiones de sueño (hora de dormir/despertar, despertares, calidad).
 - Diario (ánimo, energía, estrés, cafeína, ejercicio, notas).
 - Insights locales: deuda de sueño, consistencia circadiana, tendencias 7/30 días.
+- Rachas y resumen semanal para mantener constancia.
 - Coach local basado en reglas (sin IA de pago, sin diagnósticos médicos).
-- Alarmas locales programadas con notificaciones.
+- Alarmas y recordatorios locales programados con notificaciones.
 - Exportación CSV/JSON desde el dispositivo.
 - Persistencia local con SQLite.
 
 ## Descargar APK (Android)
 
 - La APK se genera automáticamente con GitHub Actions (`.github/workflows/android-apk.yml`).
-- En GitHub: pestaña **Actions** (workflow "Android APK") para ver el build, o **Releases** para descargar el `.apk`.
+- En GitHub: pestaña **Actions** (workflow "Android APK") para descargar el artifact, o **Releases** para el APK publicado.
 - Build de prueba (debug): se instala directamente en Android (puede pedir permitir instalación desde origen desconocido). No es build de Play Store.
 
 ## Desarrollo
@@ -44,14 +45,14 @@ npm test -- --runInBand
 
 ## Estructura
 
-- `app/` ? rutas/pantallas (Expo Router)
-- `src/core/` ? tipos, utilidades y constantes
-- `src/data/` ? SQLite + repositorios
-- `src/domain/` ? lógica de score, deuda, circadiana, coach
-- `src/services/` ? notificaciones/alarmas
-- `src/store/` ? estado global (Zustand)
-- `src/ui/` ? componentes y tema
-- `docs/` ? auditoría, plan y definición del score
+- `app/` — rutas/pantallas (Expo Router)
+- `src/core/` — tipos, utilidades y constantes
+- `src/data/` — SQLite + repositorios
+- `src/domain/` — lógica de score, deuda, circadiana, coach
+- `src/services/` — notificaciones/alarmas
+- `src/store/` — estado global (Zustand)
+- `src/ui/` — componentes y tema
+- `docs/` — auditoría, plan y definición del score
 
 ## Licencia
 
