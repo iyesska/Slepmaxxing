@@ -105,6 +105,10 @@ export async function sendTestNotification(): Promise<void> {
 
 const REMINDER_IDS = { morning: 'slepmaxxing-reminder-morning', evening: 'slepmaxxing-reminder-evening' } as const;
 
+export async function cancelReminderByKind(kind: 'morning' | 'evening'): Promise<void> {
+  await cancelReminder(kind);
+}
+
 async function cancelReminder(kind: keyof typeof REMINDER_IDS): Promise<void> {
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
   for (const n of scheduled) {
