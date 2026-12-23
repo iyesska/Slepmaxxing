@@ -77,7 +77,7 @@ export default function SleepDetailScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Detalle de sesión" subtitle={formatDateLong(localDateFromIso(session.endAt))} />
 
       <Card style={{ gap: 14 }}>

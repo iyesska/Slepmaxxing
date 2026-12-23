@@ -69,7 +69,7 @@ export default function InsightsScreen() {
   const deltaTone = week.deltaMinutes == null ? 'default' : week.deltaMinutes >= 0 ? 'good' : 'warn';
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Insights" subtitle="Tendencias reales basadas en tus registros." />
 
       <View style={styles.pillsRow}>

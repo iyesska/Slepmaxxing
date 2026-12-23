@@ -35,7 +35,7 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.screen}>
       <StatusBar style="light" />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <Text style={styles.eyebrow}>SLEPMAXXING</Text>
         <Text style={styles.title}>Tu sueño,{"\n"}en serio.</Text>
         <Text style={styles.subtitle}>

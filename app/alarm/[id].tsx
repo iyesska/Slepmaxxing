@@ -72,7 +72,7 @@ export default function AlarmEditScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title={isNew ? 'Nueva alarma' : 'Editar alarma'} subtitle="Alarmas locales. En Android se programan como notificaciones de alta prioridad." />
 
       <Card style={{ gap: 14 }}>

@@ -56,7 +56,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Perfil" subtitle="Metas, alarmas y preferencias. Todo local en tu dispositivo." />
 
       <Card style={{ gap: 14 }}>

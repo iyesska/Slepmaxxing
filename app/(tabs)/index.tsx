@@ -55,7 +55,7 @@ export default function HomeScreen() {
   const streaks = useMemo(() => computeStreaks(sessions, prefs.sleepGoalMinutes), [sessions, prefs.sleepGoalMinutes]);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Text style={styles.eyebrow}>SLEPMAXXING</Text>

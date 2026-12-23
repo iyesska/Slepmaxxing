@@ -82,7 +82,7 @@ export default function NewSleepScreen() {
   );
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Nueva sesión" subtitle="Registra tu sueño manualmente. No inventamos datos." />
 
       <Card style={{ gap: 14 }}>

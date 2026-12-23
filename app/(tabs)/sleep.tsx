@@ -20,7 +20,7 @@ export default function SleepScreen() {
   const avg30 = average(last30.map((s) => s.durationMinutes));
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Tu sueño" subtitle="Historial de sesiones y métricas clave." right={<TouchableOpacity style={styles.addSmall} onPress={() => router.push('/sleep/new')}><Ionicons name="add" size={20} color="#08211D" /></TouchableOpacity>} />
 
       <View style={styles.pillsRow}>
