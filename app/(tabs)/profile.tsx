@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useAppStore } from '../../src/store/useAppStore';
 import { colors, spacing, radius } from '../../src/ui/theme/tokens';
 import { Card, SectionTitle, PrimaryButton } from '../../src/ui/components/ui';
-import { ensureNotificationSetup, rescheduleAllAlarms, sendTestNotification, cancelAlarmNotifications, scheduleAlarm } from '../../src/services/notifications/alarms';
+import { ensureNotificationSetup, rescheduleAllAlarms, sendTestNotification, cancelAlarmNotifications, scheduleAlarm, cancelReminderByKind, syncReminders } from '../../src/services/notifications/alarms';
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -49,9 +49,10 @@ export default function ProfileScreen() {
 
   const doReschedule = async () => {
     const ok = await ensureNotificationSetup();
-    if (!ok) { Alert.alert('Permiso requerido', 'Activa las notificaciones del sistema.'); return; }
+    if (!ok) { Alert.alert('Permiso requerido', 'Activa las notificaciones del sistema para recibir alarmas y recordatorios.'); return; }
     await rescheduleAllAlarms(alarms);
-    Alert.alert('Listo', 'Alarmas reprogramadas.');
+    await syncReminders(prefs);
+    Alert.alert('Listo', 'Alarmas y recordatorios reprogramados.');
   };
 
   return (
@@ -92,8 +93,9 @@ export default function ProfileScreen() {
       <Card style={{ gap: 10 }}>
         <View style={styles.rowBetween}>
           <Text style={{ color: colors.textMuted, fontSize: 13 }}>Permiso de notificaciones</Text>
-          <Text style={{ color: notifReady ? colors.success : colors.warn, fontSize: 13, fontWeight: '700' }}>{notifReady == null ? '...' : notifReady ? 'Concedido' : 'Pendiente'}</Text>
+          <Text style={{ color: notifReady ? colors.success : colors.warn, fontSize: 13, fontWeight: '700' }}>{notifReady == null ? '...' : notifReady ? 'Concedido' : 'Pendiente / denegado'}</Text>
         </View>
+        {!notifReady ? <PrimaryButton label="Activar notificaciones" variant="ghost" onPress={async () => { const ok = await ensureNotificationSetup(); setNotifReady(ok); if (!ok) Alert.alert('Permiso requerido', 'Activa las notificaciones de Slepmaxxing en Ajustes de Android para recibir alarmas y recordatorios.'); }} /> : null}
         {alarms.length === 0 ? (
           <Text style={{ color: colors.textMuted, fontSize: 14, lineHeight: 20 }}>No tienes alarmas. Crea una para despertar a la hora que quieres.</Text>
         ) : alarms.map((a) => (
@@ -110,7 +112,7 @@ export default function ProfileScreen() {
           <PrimaryButton label="Nueva alarma" variant="ghost" onPress={() => router.push('/alarm/new')} style={{ flex: 1 }} />
           <PrimaryButton label="Probar notif." variant="ghost" onPress={async () => { try { await sendTestNotification(); Alert.alert('Enviada', 'Llega en ~2 segundos.'); } catch { Alert.alert('Error', 'No se pudo enviar.'); } }} style={{ flex: 1 }} />
         </View>
-        <PrimaryButton label="Reprogramar alarmas" variant="ghost" onPress={doReschedule} />
+        <PrimaryButton label="Reprogramar alarmas y recordatorios" variant="ghost" onPress={doReschedule} />
       </Card>
 
       <SectionTitle title="Recordatorios" subtitle="Notificaciones suaves para mantener el hábito (locales)." />
@@ -157,6 +159,7 @@ export default function ProfileScreen() {
             { text: 'Cancelar', style: 'cancel' },
             { text: 'Borrar todo', style: 'destructive', onPress: async () => {
               try { for (const a of alarms) await cancelAlarmNotifications(a.id); } catch {}
+              try { await cancelReminderByKind('morning'); await cancelReminderByKind('evening'); } catch {}
               await wipeAllData();
               Alert.alert('Listo', 'Datos locales borrados.');
             } },
