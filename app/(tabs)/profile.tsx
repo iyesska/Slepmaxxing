@@ -16,6 +16,8 @@ export default function ProfileScreen() {
   const setGoal = useAppStore((s) => s.setGoal);
   const toggleAlarm = useAppStore((s) => s.toggleAlarm);
   const wipeAllData = useAppStore((s) => s.wipeAllData);
+  const sessions = useAppStore((s) => s.sessions);
+  const journal = useAppStore((s) => s.journal);
 
   const [name, setName] = useState(prefs.userName);
   const [goalHours, setGoalHours] = useState(String(Math.floor((goal?.targetSleepMinutes ?? prefs.sleepGoalMinutes) / 60)));
@@ -142,15 +144,16 @@ export default function ProfileScreen() {
       <SectionTitle title="Acerca de" />
       <Card style={{ gap: 8 }}>
         <Text style={styles.aboutName}>Slepmaxxing</Text>
-        <Text style={styles.bodyText}>v0.1.0 ? Android (debug)</Text>
+        <Text style={styles.bodyText}>v0.1.0 · Android (debug)</Text>
         <Text style={styles.bodyText}>Hecho para ayudarte a dormir mejor con datos claros y privacidad por defecto.</Text>
+        <Text style={styles.smallNote}>Datos locales: {sessions.length} sesiones · {journal.length} entradas de diario · {alarms.length} alarmas.</Text>
       </Card>
 
       <SectionTitle title="Zona de peligro" subtitle="Acciones destructivas en este dispositivo." />
       <Card style={{ gap: 10 }}>
         <Text style={styles.bodyText}>Borra sesiones, diario, alarmas y preferencias locales. No se puede deshacer.</Text>
         <PrimaryButton label="Borrar todos los datos" variant="danger" onPress={() => {
-          Alert.alert('Borrar todo', 'Esto eliminar? sesiones, diario, alarmas y preferencias en este dispositivo. No se puede deshacer.', [
+          Alert.alert('Borrar todo', 'Esto eliminará sesiones, diario, alarmas y preferencias en este dispositivo. No se puede deshacer.', [
             { text: 'Cancelar', style: 'cancel' },
             { text: 'Borrar todo', style: 'destructive', onPress: async () => {
               try { for (const a of alarms) await cancelAlarmNotifications(a.id); } catch {}
