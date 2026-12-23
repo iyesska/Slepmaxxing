@@ -20,9 +20,9 @@ export default function JournalScreen() {
   const [energy, setEnergy] = useState(existing?.energy ?? 3);
   const [sleepQuality, setSleepQuality] = useState(existing?.sleepQuality ?? 3);
   const [stress, setStress] = useState(existing?.stress ?? 3);
-  const [caffeine, setCaffeine] = useState(String(existing?.caffeineMg ?? '—'));
-  const [exercise, setExercise] = useState(String(existing?.exerciseMinutes ?? '—'));
-  const [notes, setNotes] = useState(existing?.notes ?? '—');
+  const [caffeine, setCaffeine] = useState(existing?.caffeineMg != null ? String(existing.caffeineMg) : '');
+  const [exercise, setExercise] = useState(existing?.exerciseMinutes != null ? String(existing.exerciseMinutes) : '');
+  const [notes, setNotes] = useState(existing?.notes ?? '');
   const [saving, setSaving] = useState(false);
 
   // sync when existing changes (date selection simple: today)
@@ -32,7 +32,7 @@ export default function JournalScreen() {
       setMood(e.mood); setEnergy(e.energy); setSleepQuality(e.sleepQuality); setStress(e.stress);
       setCaffeine(e.caffeineMg != null ? String(e.caffeineMg) : '');
       setExercise(e.exerciseMinutes != null ? String(e.exerciseMinutes) : '');
-      setNotes(e.notes ?? '—');
+      setNotes(e.notes ?? '');
     }
   }, [journal, date]);
 
@@ -76,7 +76,7 @@ export default function JournalScreen() {
   );
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" style={styles.screen} contentContainerStyle={styles.content}>
       <SectionTitle title="Diario" subtitle="Conecta cómo te sientes con cómo duermes." />
 
       <View style={styles.pillsRow}>
