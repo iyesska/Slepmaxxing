@@ -67,6 +67,11 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
+      <View style={styles.quickRow}>
+        <PrimaryButton label="Registrar sueño" onPress={() => router.push('/sleep/new')} style={{ flex: 1 }} />
+        <PrimaryButton label="Diario de hoy" variant="ghost" onPress={() => router.push('/(tabs)/journal')} style={{ flex: 1 }} />
+      </View>
+
       <Card style={styles.heroCard}>
         <View style={styles.heroRow}>
           <ScoreRing score={score.total} />
@@ -174,6 +179,7 @@ const styles = StyleSheet.create({
   greeting: { color: colors.text, fontSize: 28, fontWeight: '800' },
   sub: { color: colors.textMuted, fontSize: 14, marginTop: 4 },
   addBtn: { width: 46, height: 46, borderRadius: 23, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  quickRow: { flexDirection: 'row', gap: 10 },
   heroCard: { paddingVertical: spacing.xl },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   heroMeta: { flex: 1 },
