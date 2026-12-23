@@ -31,7 +31,7 @@ export function SleepDurationChart({ data, goalMinutes }: { data: SleepBarDatum[
         })}
       </View>
       <View style={styles.legendRow}>
-        <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: colors.primary }]} /><Text style={styles.legendText}>≥ meta</Text></View>
+        <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: colors.primary }]} /><Text style={styles.legendText}>Meta cumplida</Text></View>
         <View style={styles.legendItem}><View style={[styles.dot, { backgroundColor: colors.accent }]} /><Text style={styles.legendText}>Bajo meta</Text></View>
         <Text style={styles.legendText}>Meta: {formatDuration(goalMinutes)}</Text>
       </View>
