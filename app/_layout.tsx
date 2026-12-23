@@ -44,8 +44,8 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="sleep/new" options={{ title: 'Registrar sue?o', presentation: 'modal' }} />
-        <Stack.Screen name="sleep/[id]" options={{ title: 'Detalle de sue?o' }} />
+        <Stack.Screen name="sleep/new" options={{ title: 'Registrar sueño', presentation: 'modal' }} />
+        <Stack.Screen name="sleep/[id]" options={{ title: 'Detalle de sueño' }} />
         <Stack.Screen name="alarm/[id]" options={{ title: 'Alarma', presentation: 'modal' }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
       </Stack>

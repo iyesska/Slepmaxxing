@@ -97,7 +97,7 @@ export default function InsightsScreen() {
         <Row label="Cumplimiento de meta (7d)" value={`${week.goalHitRate7}%`} highlight={week.goalHitRate7 >= 70 ? colors.success : week.goalHitRate7 >= 40 ? colors.warn : colors.danger} />
       </Card>
 
-      <SectionTitle title="Duración (14 días)" subtitle="Cada barra es la sesión que termin? ese día. Línea punteada = meta." />
+      <SectionTitle title="Duración (14 días)" subtitle="Cada barra es la sesión que terminó ese día. Línea punteada = meta." />
       <Card>
         {sessions.length === 0 ? (
           <EmptyState title="Sin datos aún" body="Registra algunas noches para ver tendencias." />
