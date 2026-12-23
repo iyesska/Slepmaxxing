@@ -39,7 +39,9 @@
         {
           "color": "#7CE7D8"
         }
-      ]
+      ],
+      "expo-font",
+      "@react-native-community/datetimepicker"
     ],
     "web": {
       "bundler": "metro",
