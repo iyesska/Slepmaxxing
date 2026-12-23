@@ -8,6 +8,7 @@ import { Card, SectionTitle, PrimaryButton, StatPill, EmptyState } from '../../s
 import { ScoreRing } from '../../src/ui/components/ScoreRing';
 import { formatDuration, formatClock, formatDateShort, average, localDateFromIso } from '../../src/core/utils';
 import { sessionsInLastDays } from '../../src/domain/sleep/metrics';
+import { computeStreaks } from '../../src/domain/sleep/streaks';
 
 function greeting(name: string) {
   const h = new Date().getHours();
@@ -51,6 +52,7 @@ export default function HomeScreen() {
   const recent7 = useMemo(() => sessionsInLastDays(sessions, 7), [sessions]);
   const avg7 = average(recent7.map((s) => s.durationMinutes));
   const consistency = circadian.consistencyScore;
+  const streaks = useMemo(() => computeStreaks(sessions, prefs.sleepGoalMinutes), [sessions, prefs.sleepGoalMinutes]);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -101,6 +103,7 @@ export default function HomeScreen() {
         <StatPill label="Promedio 7d" value={avg7 == null ? '—' : formatDuration(avg7)} tone={avg7 != null && avg7 >= prefs.sleepGoalMinutes * 0.95 ? 'good' : 'warn'} />
         <StatPill label="Deuda 7d" value={formatDuration(debt.last7DeficitMinutes)} tone={debt.last7DeficitMinutes === 0 ? 'good' : debt.last7DeficitMinutes < 180 ? 'warn' : 'bad'} />
         <StatPill label="Consistencia" value={consistency == null ? '—' : `${consistency}/100`} tone={consistency == null ? 'default' : consistency >= 70 ? 'good' : consistency >= 45 ? 'warn' : 'bad'} />
+        <StatPill label="Racha" value={`${streaks.currentLogStreak}d`} tone={streaks.currentLogStreak >= 3 ? 'good' : streaks.currentLogStreak > 0 ? 'warn' : 'default'} />
       </View>
 
       <SectionTitle title="Ritmo circadiano" subtitle="Regularidad de tus horarios en los últimos 14 días." />
