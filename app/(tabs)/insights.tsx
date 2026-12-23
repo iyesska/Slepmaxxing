@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, View, Text, StyleSheet, Share, Alert } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useAppStore, useDebt, useCircadian } from '../../src/store/useAppStore';
 import { colors, spacing, radius } from '../../src/ui/theme/tokens';
 import { Card, SectionTitle, StatPill, PrimaryButton, EmptyState } from '../../src/ui/components/ui';
@@ -10,6 +11,7 @@ import { localDateFromIso, formatDateShort } from '../../src/core/utils';
 import { computeStreaks, computeWeekSummary } from '../../src/domain/sleep/streaks';
 
 export default function InsightsScreen() {
+  const router = useRouter();
   const sessions = useAppStore((s) => s.sessions);
   const journal = useAppStore((s) => s.journal);
   const score = useAppStore((s) => s.score);
@@ -100,7 +102,7 @@ export default function InsightsScreen() {
       <SectionTitle title="Duración (14 días)" subtitle="Cada barra es la sesión que terminó ese día. Línea punteada = meta." />
       <Card>
         {sessions.length === 0 ? (
-          <EmptyState title="Sin datos aún" body="Registra algunas noches para ver tendencias." />
+          <EmptyState title="Sin datos aún" body="Registra algunas noches para ver tendencias, rachas y comparativas." actionLabel="Registrar sueño" onAction={() => router.push('/sleep/new')} />
         ) : (
           <SleepDurationChart data={chartData} goalMinutes={goal} />
         )}

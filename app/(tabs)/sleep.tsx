@@ -21,7 +21,7 @@ export default function SleepScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <SectionTitle title="Tu sueÃ±o" subtitle="Historial de sesiones y mÃ©tricas clave." right={<TouchableOpacity style={styles.addSmall} onPress={() => router.push('/sleep/new')}><Ionicons name="add" size={20} color="#08211D" /></TouchableOpacity>} />
+      <SectionTitle title="Tu sueño" subtitle="Historial de sesiones y métricas clave." right={<TouchableOpacity style={styles.addSmall} onPress={() => router.push('/sleep/new')}><Ionicons name="add" size={20} color="#08211D" /></TouchableOpacity>} />
 
       <View style={styles.pillsRow}>
         <StatPill label="Promedio 7d" value={avg7 == null ? 'â€”' : formatDuration(avg7)} tone={avg7 != null && avg7 >= goal ? 'good' : 'warn'} />
@@ -35,9 +35,9 @@ export default function SleepScreen() {
         <Text style={styles.goalHint}>Ajusta tu meta en Perfil. Las recomendaciones y el score usan esta meta.</Text>
       </Card>
 
-      <SectionTitle title="Historial" subtitle={`${sessions.length} sesiÃ³n(es) registradas.`} />
+      <SectionTitle title="Historial" subtitle={`${sessions.length} sesión(es) registradas.`} />
       {sessions.length === 0 ? (
-        <EmptyState title="Sin sesiones todavÃ­a" body="Registra a quÃ© hora te dormiste y despertaste. Puedes editarla despuÃ©s." actionLabel="Registrar sueÃ±o" onAction={() => router.push('/sleep/new')} />
+        <EmptyState title="Sin sesiones todavía" body="Registra a qué hora te dormiste y despertaste. Puedes editarla después." actionLabel="Registrar sueño" onAction={() => router.push('/sleep/new')} />
       ) : (
         <View style={{ gap: 10 }}>
           {sessions.map((s) => {
